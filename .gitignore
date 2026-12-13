@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# notas personales
+APRENDIZAJE.md
+CLAUDE-personal.md
+SETUP-cuentas-y-despliegue.md
+
+# Claude Code: configuración local de cada persona
+.claude/settings.local.json
