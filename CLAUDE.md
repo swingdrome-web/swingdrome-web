@@ -1,96 +1,96 @@
-# CLAUDE.md · Web de Swingdrome
+# CLAUDE.md · Swingdrome website
 
 @AGENTS.md
 
-Las decisiones del proyecto, con su contexto y sus consecuencias, están en [`docs/decisions.md`](docs/decisions.md).
+Project decisions, with their context and consequences, are in [`docs/decisions.md`](docs/decisions.md).
 
-## El proyecto
+## The project
 
-Web informativa de **Swingdrome**, el proyecto de coros que dirige Nacho Kerbüs, con tres coros: **Rock, Gospel y Akelarre**, en Madrid, Rivas-Vaciamadrid y Alcalá de Henares.
+Informational website for **Swingdrome**, the choir project led by Nacho Kerbüs, with three choirs: **Rock, Gospel and Akelarre**, in Madrid, Rivas-Vaciamadrid and Alcalá de Henares.
 
-- **Para quién:** gente que quiere apuntarse.
-- **Objetivo:** que se entienda qué es, ver los coros con sus horarios y escribir por WhatsApp para apuntarse.
-- **Tono:** desenfadado y con humor. La idea de Nacho es que el "Swingdrome" es algo que se contagia y "tiene cura: cantar en coro" (dosis, pastillas, protocolo para entrar en el club).
+- **Audience:** people who want to join.
+- **Goal:** make it clear what it is, show the choirs with their schedules, and let people message on WhatsApp to join.
+- **Tone:** casual and humorous. Nacho's idea is that "Swingdrome" is something contagious that "tiene cura: cantar en coro" ("has a cure: singing in a choir") (doses, pills, a protocol to get into the club).
 
-## Estado actual
+## Current status
 
-- Proyecto creado en local con `create-next-app`, en la rama `main`.
-- **Todavía sin remoto.** Ya hay commits locales en `main` (setup inicial, pnpm, Prettier). El repo se creará vacío en la organización de GitHub del coro, cuando monte las cuentas con el director. Entonces se añadirá el remoto y se hará el primer push (pasos en `SETUP-cuentas-y-despliegue.md`, fuera del repo).
-- Hasta entonces, se trabaja en local sobre `main`. Las ramas por tarea empiezan cuando exista el remoto.
+- Project created locally with `create-next-app`, on the `main` branch.
+- **No remote yet.** There are already local commits on `main` (initial setup, pnpm, Prettier). The repo will be created empty in the choir's GitHub organization, once I set up the accounts with the director. Then the remote will be added and the first push made (steps in `SETUP-cuentas-y-despliegue.md`, outside the repo).
+- Until then, work happens locally on `main`. Per-task branches start once the remote exists.
 
-## Diseño y contenido: pendientes
+## Design and content: pending
 
-- El diseño (colores, tipografías, animaciones, orden de secciones) y los textos **aún no están validados con Nacho**.
-- Hay una referencia provisional en el lienzo de Claude Design "Swingdrome · MVP" (página MVP 1, fondo oscuro, con versión móvil).
-- No implementar colores, textos ni datos (horarios, sedes, precios) como definitivos sin confirmarlo. Si falta algo, dejar un hueco `[PENDIENTE: …]`.
+- The design (colors, typefaces, animations, section order) and the copy **have not been validated with Nacho yet**.
+- There is a provisional reference in the Claude Design canvas "Swingdrome · MVP" (page MVP 1, dark background, with a mobile version).
+- Do not implement colors, copy or data (schedules, venues, prices) as final without confirming them. If something is missing, leave a `[PENDIENTE: …]` placeholder.
 
-## Despliegue
+## Deployment
 
-- **Vercel, plan Hobby,** con una cuenta a nombre del coro, que entra con la cuenta de GitHub del coro.
-- **Repo público** en la organización de GitHub del coro; yo soy owner de la organización y trabajo con mi cuenta personal. Es público porque, en el plan Hobby, Vercel solo despliega commits de otras personas si el repo es público.
-- Cada push a `main` publica en producción; cada push a otra rama crea una preview con su propia URL.
-- **Dominio:** es del director y está en Wix. Se conecta al final con un registro A y un CNAME en Wix, sin tocar los registros de correo.
-- Mientras tanto, la web se ve en la dirección gratuita `*.vercel.app`.
+- **Vercel, Hobby plan,** with an account in the choir's name, which signs in with the choir's GitHub account.
+- **Public repo** in the choir's GitHub organization; I am an owner of the organization and work with my personal account. It is public because, on the Hobby plan, Vercel only deploys other people's commits if the repo is public.
+- Every push to `main` publishes to production; every push to another branch creates a preview with its own URL.
+- **Domain:** it belongs to the director and is on Wix. It is connected at the end with an A record and a CNAME in Wix, without touching the email records.
+- In the meantime, the site is available at the free `*.vercel.app` address.
 
-## Stack y decisiones
+## Stack and decisions
 
-| Decisión                                                         | Por qué                                                                                                  |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Next.js con App Router y TypeScript                              | El HTML se genera en el build, lo que es bueno para el SEO; es el estándar con React.                    |
-| Tailwind v4 (tokens en `@theme`)                                 | Es rápido de escribir y los colores quedan centralizados.                                                |
-| shadcn/ui solo para componentes interactivos complejos           | Por la accesibilidad. Los componentes de presentación los escribo yo.                                    |
-| Contenido en JSON (y MD para textos largos), separado del código | Se cambian textos sin tocar componentes. Un JSON roto hace fallar el build y la web publicada no cambia. |
-| Animaciones solo con CSS                                         | Si el JavaScript tarda o falla, el contenido sigue viéndose (mejora progresiva).                         |
-| Despliegue en Vercel, plan Hobby                                 | El repo es público en la organización de GitHub del coro.                                                |
-| Vercel Web Analytics                                             | No usa cookies, así que no hace falta banner de consentimiento.                                          |
+| Decision                                                    | Why                                                                                                            |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Next.js with App Router and TypeScript                      | HTML is generated at build time, which is good for SEO; it is the standard with React.                         |
+| Tailwind v4 (tokens in `@theme`)                            | It is fast to write and colors stay centralized.                                                               |
+| shadcn/ui only for complex interactive components           | For accessibility. I write the presentational components myself.                                               |
+| Content in JSON (and MD for long texts), separate from code | Copy changes without touching components. A broken JSON fails the build and the published site stays the same. |
+| CSS-only animations                                         | If JavaScript is slow or fails, the content is still visible (progressive enhancement).                        |
+| Deployment on Vercel, Hobby plan                            | The repo is public in the choir's GitHub organization.                                                         |
+| Vercel Web Analytics                                        | It does not use cookies, so no consent banner is needed.                                                       |
 
-## Rutas
+## Routes
 
-- `/`: la portada.
-- `/[coro]`: ruta dinámica para `rock`, `gospel` y `akelarre`.
-  - `generateStaticParams` genera las tres páginas en el build.
+- `/`: the home page.
+- `/[coro]`: dynamic route for `rock`, `gospel` and `akelarre`.
+  - `generateStaticParams` generates the three pages at build time.
   - `dynamicParams = false`.
-  - `generateMetadata` da a cada página su título y su descripción.
-- Las rutas que no existen devuelven un 404 con `app/not-found.tsx`. No se redirige a la portada.
+  - `generateMetadata` gives each page its title and description.
+- Routes that do not exist return a 404 with `app/not-found.tsx`. They do not redirect to the home page.
 
 ## Mobile-first
 
-La mayoría de las visitas llegarán desde el móvil: desde Instagram, WhatsApp y los códigos QR de los carteles. Por eso se diseña y se programa primero para unos 375 px de ancho, y después se amplía.
+Most visits will come from mobile: from Instagram, WhatsApp and the QR codes on posters. That is why we design and code first for about 375 px wide, and then scale up.
 
-- **Tailwind ya es mobile-first.** Las clases sin prefijo valen para el móvil, y `md:` o `lg:` se aplican de ese ancho hacia arriba. No se "arregla el móvil" después con `max-width`.
-- **Áreas táctiles de 44 × 44 px como mínimo,** y texto base de 16 px o más.
-- **Rejillas de tarjetas:** una columna en el móvil y más columnas a partir de `md` o `lg`.
-- **Menú:** en el móvil, un menú desplegable (el `Sheet` de shadcn), con el botón de contacto siempre visible.
-- **En el móvil no hay hover.** Nada importante puede depender de él: las animaciones al pasar el ratón son un extra.
-- **Imágenes con `next/image` y `sizes`,** para que el móvil no descargue fotos de tamaño de escritorio.
-- **En cada pull request,** revisar en un móvil real y en el modo dispositivo de las DevTools.
+- **Tailwind is already mobile-first.** Unprefixed classes apply to mobile, and `md:` or `lg:` apply from that width up. Mobile is not "fixed" afterwards with `max-width`.
+- **Touch targets of at least 44 × 44 px,** and base text of 16 px or more.
+- **Card grids:** one column on mobile and more columns from `md` or `lg`.
+- **Menu:** on mobile, a drop-down menu (shadcn's `Sheet`), with the contact button always visible.
+- **There is no hover on mobile.** Nothing important can depend on it: hover animations are an extra.
+- **Images with `next/image` and `sizes`,** so mobile does not download desktop-sized photos.
+- **On every pull request,** check on a real phone and in DevTools device mode.
 
-## Tareas del MVP (una rama y una pull request por tarea)
+## MVP tasks (one branch and one pull request per task)
 
-1. `chore/setup-inicial`: Next, Tailwind, Prettier, este `CLAUDE.md` y el README. (Se hace en local sobre `main`, antes de tener remoto.)
-2. `chore/pagina-en-construccion`: se fusiona con `main` para que el dominio muestre algo desde el principio.
-3. `feat/layout-base`: cabecera, pie, fuentes y tokens.
-4. `feat/contenido`: el JSON de los coros, los requisitos y los textos.
-5. `feat/portada`: las secciones de la portada y sus animaciones.
-6. `chore/seo-analytics`: metadatos, `sitemap.ts`, `robots.ts`, JSON-LD (`MusicGroup`) y `<Analytics />`.
-7. **Lanzamiento:** fusionar con `main` y revisar en el móvil.
+1. `chore/setup-inicial`: Next, Tailwind, Prettier, this `CLAUDE.md` and the README. (Done locally on `main`, before having a remote.)
+2. `chore/pagina-en-construccion`: merged into `main` so the domain shows something from the start.
+3. `feat/layout-base`: header, footer, fonts and tokens.
+4. `feat/contenido`: the choirs JSON, the requirements and the copy.
+5. `feat/portada`: the home page sections and their animations.
+6. `chore/seo-analytics`: metadata, `sitemap.ts`, `robots.ts`, JSON-LD (`MusicGroup`) and `<Analytics />`.
+7. **Launch:** merge into `main` and check on mobile.
 
-**Después del MVP:**
+**After the MVP:**
 
-- `feat/pagina-coro`: la ruta `[coro]` por cada coro con su 404.
-- conciertos desde Google Sheets (CSV publicado y `revalidate`);
-- a validar con el director: galería, preguntas frecuentes con el precio...
+- `feat/pagina-coro`: the `[coro]` route for each choir with its 404.
+- concerts from Google Sheets (published CSV and `revalidate`);
+- to validate with the director: gallery, FAQ with the price...
 
-## Flujo de trabajo
+## Workflow
 
-- `main` es producción: cada push a `main` se publica en el dominio. Se trabaja en ramas con los prefijos `feat/`, `fix/` y `chore/`.
-- Tareas: de momento, en la lista "Tareas del MVP" de este archivo. Cuando exista el repo en la organización del coro, pasarán a issues con un tablero Kanban de GitHub Projects creado en la organización, y las pull requests llevarán Closes #N.
-- Cada rama genera una preview en Vercel: revísala antes de fusionar.
-- Commits pequeños y en inglés, que expliquen qué se ha hecho y por qué.
+- `main` is production: every push to `main` is published to the domain. Work happens on branches with the `feat/`, `fix/` and `chore/` prefixes.
+- Tasks: for now, in the "MVP tasks" list in this file. Once the repo exists in the choir's organization, they will move to issues with a GitHub Projects Kanban board created in the organization, and pull requests will include Closes #N.
+- Every branch generates a preview on Vercel: check it before merging.
+- Small commits in English that explain what was done and why.
 
-## No hacer
+## Don't
 
-- No subir secretos ni `.env` (el repo es público).
-- No inventar textos, datos o precios: si falta algo, un hueco `[PENDIENTE: …]`.
-- No usar emojis en la interfaz: los iconos son SVG con `aria-hidden="true"`.
-- No poner texto dentro de imágenes. Todas las imágenes llevan un `alt` descriptivo.
+- Don't commit secrets or `.env` (the repo is public).
+- Don't make up copy, data or prices: if something is missing, a `[PENDIENTE: …]` placeholder.
+- Don't use emojis in the UI: icons are SVG with `aria-hidden="true"`.
+- Don't put text inside images. Every image has a descriptive `alt`.
