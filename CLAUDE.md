@@ -14,23 +14,25 @@ Informational website for **Swingdrome**, the choir project led by Nacho Kerbüs
 
 ## Current status
 
-- Project created locally with `create-next-app`, on the `main` branch.
-- **No remote yet.** There are already local commits on `main` (initial setup, pnpm, Prettier). The repo will be created empty in the choir's GitHub organization, once I set up the accounts with the director. Then the remote will be added and the first push made (steps in `SETUP-cuentas-y-despliegue.md`, outside the repo).
-- Until then, work happens locally on `main`. Per-task branches start once the remote exists.
+- The repo is on GitHub, in the choir's organization (`origin`), and deployed on Vercel. The domain is already connected (ADR-016).
+- `main` shows a minimal "under construction" page (logo and text only).
+- Work happens on per-task branches with a pull request each (ADR-013):
+  - `chore/update-docs`: translate the docs to English and bring them up to date.
+  - `feat/web-in-construction`: the full "under construction" page (ADR-017).
 
-## Design and content: pending
+## Design and content
 
-- The design (colors, typefaces, animations, section order) and the copy **have not been validated with Nacho yet**.
-- There is a provisional reference in the Claude Design canvas "Swingdrome · MVP" (page MVP 1, dark background, with a mobile version).
-- Do not implement colors, copy or data (schedules, venues, prices) as final without confirming them. If something is missing, leave a `[PENDIENTE: …]` placeholder.
+- **Design: approved by the director.** The reference is the "MVP 5 · Pegatina" page of the "Swingdrome · MVP" artifact in Claude (desktop and mobile versions).
+- The "Web en construcción" board is on the "MVP 3 · Escenario" page, not on MVP 5. How to adapt it to the MVP 5 style is still to be decided.
+- **Copy: still pending** validation with the director.
+- Do not implement copy or data (schedules, venues, prices) as final without confirming them. If something is missing, leave a `[PENDIENTE: …]` placeholder.
 
 ## Deployment
 
 - **Vercel, Hobby plan,** with an account in the choir's name, which signs in with the choir's GitHub account.
 - **Public repo** in the choir's GitHub organization; I am an owner of the organization and work with my personal account. It is public because, on the Hobby plan, Vercel only deploys other people's commits if the repo is public.
 - Every push to `main` publishes to production; every push to another branch creates a preview with its own URL.
-- **Domain:** it belongs to the director and is on Wix. It is connected at the end with an A record and a CNAME in Wix, without touching the email records.
-- In the meantime, the site is available at the free `*.vercel.app` address.
+- **Domain:** it belongs to the director and is on Wix. It is already connected with an A record and a CNAME in Wix, without touching the email records (ADR-016). Every merge into `main` is visible on the final domain.
 
 ## Stack and decisions
 
@@ -67,30 +69,38 @@ Most visits will come from mobile: from Instagram, WhatsApp and the QR codes on 
 
 ## MVP tasks (one branch and one pull request per task)
 
-1. `chore/setup-inicial`: Next, Tailwind, Prettier, this `CLAUDE.md` and the README. (Done locally on `main`, before having a remote.)
-2. `chore/pagina-en-construccion`: merged into `main` so the domain shows something from the start.
-3. `feat/layout-base`: header, footer, fonts and tokens.
-4. `feat/contenido`: the choirs JSON, the requirements and the copy.
-5. `feat/portada`: the home page sections and their animations.
+Branch names are in English (ADR-019).
+
+1. ~~Initial setup~~ **(done)**: Next, Tailwind, Prettier, this `CLAUDE.md` and the README. Done locally on `main`, before having a remote.
+2. `feat/web-in-construction` **(in progress)**: merged into `main` so the domain shows something from the start.
+3. `feat/base-layout`: header, footer, fonts and tokens.
+4. `feat/content`: the choirs JSON, the requirements and the copy.
+5. `feat/home`: the home page sections and their animations.
 6. `chore/seo-analytics`: metadata, `sitemap.ts`, `robots.ts`, JSON-LD (`MusicGroup`) and `<Analytics />`.
 7. **Launch:** merge into `main` and check on mobile.
 
 **After the MVP:**
 
-- `feat/pagina-coro`: the `[coro]` route for each choir with its 404.
+- `feat/choir-page`: the `[coro]` route for each choir with its 404.
 - concerts from Google Sheets (published CSV and `revalidate`);
 - to validate with the director: gallery, FAQ with the price...
 
 ## Workflow
 
 - `main` is production: every push to `main` is published to the domain. Work happens on branches with the `feat/`, `fix/` and `chore/` prefixes.
-- Tasks: for now, in the "MVP tasks" list in this file. Once the repo exists in the choir's organization, they will move to issues with a GitHub Projects Kanban board created in the organization, and pull requests will include Closes #N.
+- Tasks: for now, in the "MVP tasks" list in this file. Once the full "under construction" page is live, they will move to issues with a GitHub Projects Kanban board created in the choir's organization, and pull requests will include Closes #N.
 - Every branch generates a preview on Vercel: check it before merging.
-- Small commits in English that explain what was done and why.
+- Small commits in English, following Conventional Commits, that explain what was done and why.
+
+## Language (ADR-019)
+
+- **Spanish:** the site's copy, the files in `content/` and the `[PENDIENTE: …]` placeholders.
+- **English:** code, commits, branch names, this file, `docs/decisions.md` and the `README.md` (which has a short paragraph in Spanish).
 
 ## Don't
 
 - Don't commit secrets or `.env` (the repo is public).
+- Don't commit the real WhatsApp number while ADR-018 is Proposed.
 - Don't make up copy, data or prices: if something is missing, a `[PENDIENTE: …]` placeholder.
 - Don't use emojis in the UI: icons are SVG with `aria-hidden="true"`.
 - Don't put text inside images. Every image has a descriptive `alt`.

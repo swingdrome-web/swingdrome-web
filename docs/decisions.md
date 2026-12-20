@@ -8,23 +8,27 @@ Technical and project decisions for the Swingdrome website, in lightweight ADR f
 
 ## Index
 
-| No. | Decision                                                  | Status   |
-| --- | --------------------------------------------------------- | -------- |
-| 001 | Next.js with App Router and TypeScript                    | Accepted |
-| 002 | pnpm as the package manager                               | Accepted |
-| 003 | Prettier with the Tailwind plugin                         | Accepted |
-| 004 | Tailwind v4 with tokens in `@theme`                       | Accepted |
-| 005 | shadcn/ui only for complex interactive components         | Accepted |
-| 006 | Content in JSON and Markdown, separate from code          | Accepted |
-| 007 | CSS-only animations                                       | Accepted |
-| 008 | Mobile-first design                                       | Accepted |
-| 009 | Static routes per choir and 404 for everything else       | Accepted |
-| 010 | Vercel Hobby with a public repo in the choir organization | Accepted |
-| 011 | Domain on Wix, connected at the end                       | Accepted |
-| 012 | Vercel Web Analytics                                      | Accepted |
-| 013 | Git workflow: `main` is production                        | Accepted |
-| 014 | "Under construction" page, not indexed until launch       | Accepted |
-| 015 | `CLAUDE.md` versioned in the repo                         | Accepted |
+| No. | Decision                                                  | Status                |
+| --- | --------------------------------------------------------- | --------------------- |
+| 001 | Next.js with App Router and TypeScript                    | Accepted              |
+| 002 | pnpm as the package manager                               | Accepted              |
+| 003 | Prettier with the Tailwind plugin                         | Accepted              |
+| 004 | Tailwind v4 with tokens in `@theme`                       | Accepted              |
+| 005 | shadcn/ui only for complex interactive components         | Accepted              |
+| 006 | Content in JSON and Markdown, separate from code          | Accepted              |
+| 007 | CSS-only animations                                       | Accepted              |
+| 008 | Mobile-first design                                       | Accepted              |
+| 009 | Static routes per choir and 404 for everything else       | Accepted              |
+| 010 | Vercel Hobby with a public repo in the choir organization | Accepted              |
+| 011 | Domain on Wix, connected at the end                       | Superseded by ADR-016 |
+| 012 | Vercel Web Analytics                                      | Accepted              |
+| 013 | Git workflow: `main` is production                        | Accepted              |
+| 014 | "Under construction" page, not indexed until launch       | Superseded by ADR-017 |
+| 015 | `CLAUDE.md` versioned in the repo                         | Accepted              |
+| 016 | Domain connected from the start                           | Accepted              |
+| 017 | "Under construction" page with WhatsApp, not indexed      | Accepted              |
+| 018 | Public WhatsApp number                                    | Proposed              |
+| 019 | Language by audience                                      | Accepted              |
 
 ---
 
@@ -188,7 +192,7 @@ Technical and project decisions for the Swingdrome website, in lightweight ADR f
 ## ADR-011 · Domain on Wix, connected at the end
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-016](#adr-016--domain-connected-from-the-start)
 
 **Context.** The domain belongs to the director and is registered on Wix.
 
@@ -228,7 +232,7 @@ Technical and project decisions for the Swingdrome website, in lightweight ADR f
 ## ADR-014 · "Under construction" page, not indexed until launch
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-017](#adr-017--under-construction-page-with-whatsapp-not-indexed)
 
 **Context.**
 
@@ -265,3 +269,91 @@ Technical and project decisions for the Swingdrome website, in lightweight ADR f
 
 - Anyone who collaborates has the same context.
 - Since the repo is public, `CLAUDE.md` cannot contain secrets or private data.
+
+## ADR-016 · Domain connected from the start
+
+- **Date:** 2026-12-20
+- **Status:** Accepted
+- **Supersedes:** [ADR-011](#adr-011--domain-on-wix-connected-at-the-end)
+
+**Context.**
+
+- ADR-011 planned to connect the domain at launch and use `*.vercel.app` in the meantime.
+- In the end, the domain was connected while setting up Vercel, at the start of the project.
+
+**Decision.**
+
+- The director's domain, registered on Wix, points to Vercel from the start, with an A record and a CNAME.
+
+**Consequences.**
+
+- Every merge into `main` is visible on the final domain, so `main` must always show something presentable: first the "under construction" page (ADR-017), then the MVP.
+- The noindex from ADR-017 matters even more: the provisional page is on the real domain.
+
+## ADR-017 · "Under construction" page with WhatsApp, not indexed
+
+- **Date:** 2026-12-20
+- **Status:** Accepted
+- **Supersedes:** [ADR-014](#adr-014--under-construction-page-not-indexed-until-launch)
+
+**Context.**
+
+- ADR-014 defined a "Próximamente" (coming soon) page with no way of contacting the choir.
+- The domain is already connected (ADR-016), so people arriving from posters and Instagram land on this page and need a way to join now.
+
+**Decision.**
+
+- An "under construction" page with already confirmed data: the name, the three choirs and the venues.
+- A WhatsApp call to action to join, once the number can be published (ADR-018).
+- Instagram links per choir, hidden while the account is missing.
+- `robots: { index: false, follow: false }` metadata in the layout.
+- `robots.ts` with disallow is not used, because it would stop Google from reading the noindex and it could still index the URL.
+
+**Consequences.**
+
+- The page is useful on its own: visitors can get in touch before the full site exists.
+- The noindex has to be removed at launch, in the `chore/seo-analytics` task.
+
+## ADR-018 · Public WhatsApp number
+
+- **Date:** 2026-12-20
+- **Status:** Proposed
+
+**Context.**
+
+- The WhatsApp call to action (ADR-017) needs a `wa.me/` link, which contains the phone number in plain text.
+- Bots collect phone numbers from public websites, which leads to spam.
+- The repo is public: a number committed once stays in the git history, even if it is deleted later.
+- Hiding the number with JavaScript does not help: it still ends up in the HTML and in the repo.
+
+**Decision (proposed).**
+
+- Publish a WhatsApp number in `content/contacto.json`, only after the director confirms which number and that it can be public.
+- Preferred option: a number for the choir with WhatsApp Business, instead of a personal number.
+
+**Consequences.**
+
+- While this ADR is Proposed, no real number is committed. The call to action uses a `[PENDIENTE: …]` placeholder or is hidden.
+- If the number changes, only the JSON changes.
+
+## ADR-019 · Language by audience
+
+- **Date:** 2026-12-20
+- **Status:** Accepted
+
+**Context.**
+
+- The site's visitors, the choir and the director speak Spanish, and the choir is in Spain.
+- The technical side of the repo is read by developers, including potential employers reviewing the project as a portfolio.
+
+**Decision.**
+
+- **Spanish:** the site's copy, the files in `content/` and the `[PENDIENTE: …]` placeholders.
+- **English:** code, commits, branch names, `CLAUDE.md`, `docs/decisions.md` and the `README.md`.
+- The `README.md` includes a short paragraph in Spanish for visitors who come from the choir.
+
+**Consequences.**
+
+- Each part is written for the people who read it.
+- Branch names in the MVP task list are renamed to English.
+- Quotes and site copy mentioned in the docs stay in Spanish, with a translation in brackets when needed.
