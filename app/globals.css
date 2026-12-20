@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
-:root {
-  --background: #000000;
-  --foreground: #f2ede4;
+/* Design tokens from the approved design (MVP 5 · Pegatina) */
+@theme {
+  --color-brand: #d4a233;
+  --color-paper: #fcf6e4;
+  --color-ink: #111111;
+
+  --color-rock: #ff4a3d;
+  --color-gospel: #19b3a8;
+  --color-akelarre: #b07cff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
