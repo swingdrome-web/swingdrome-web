@@ -1,267 +1,359 @@
-# Registro de decisiones
+# Decision log
 
-Decisiones técnicas y de proyecto de la web de Swingdrome, en formato ADR ligero: contexto, decisión y consecuencias.
+Technical and project decisions for the Swingdrome website, in lightweight ADR format: context, decision and consequences.
 
-- Las decisiones no se borran. Si una cambia, se marca como **Sustituida por ADR-XXX** y se añade una nueva.
-- Las decisiones 001 a 015 se tomaron al arrancar el proyecto y se registraron todas el 2026-12-13.
-- Estados posibles: **Propuesta**, **Aceptada**, **Sustituida**, **Descartada**.
+- Decisions are never deleted. If one changes, it is marked as **Superseded by ADR-XXX** and a new one is added.
+- Decisions 001 to 015 were made when the project started and were all recorded on 2026-12-13.
+- Possible statuses: **Proposed**, **Accepted**, **Superseded**, **Rejected**.
 
-## Índice
+## Index
 
-| Nº  | Decisión                                                  | Estado   |
-| --- | --------------------------------------------------------- | -------- |
-| 001 | Next.js con App Router y TypeScript                       | Aceptada |
-| 002 | pnpm como gestor de paquetes                              | Aceptada |
-| 003 | Prettier con el plugin de Tailwind                        | Aceptada |
-| 004 | Tailwind v4 con tokens en `@theme`                        | Aceptada |
-| 005 | shadcn/ui solo para componentes interactivos complejos    | Aceptada |
-| 006 | Contenido en JSON y Markdown, separado del código         | Aceptada |
-| 007 | Animaciones solo con CSS                                  | Aceptada |
-| 008 | Diseño mobile-first                                       | Aceptada |
-| 009 | Rutas estáticas por coro y 404 para lo demás              | Aceptada |
-| 010 | Vercel Hobby con repo público en la organización del coro | Aceptada |
-| 011 | Dominio en Wix, conectado al final                        | Aceptada |
-| 012 | Vercel Web Analytics                                      | Aceptada |
-| 013 | Flujo de Git: `main` es producción                        | Aceptada |
-| 014 | Página "en construcción" sin indexar hasta el lanzamiento | Aceptada |
-| 015 | `CLAUDE.md` versionado en el repo                         | Aceptada |
+| No. | Decision                                                  | Status                |
+| --- | --------------------------------------------------------- | --------------------- |
+| 001 | Next.js with App Router and TypeScript                    | Accepted              |
+| 002 | pnpm as the package manager                               | Accepted              |
+| 003 | Prettier with the Tailwind plugin                         | Accepted              |
+| 004 | Tailwind v4 with tokens in `@theme`                       | Accepted              |
+| 005 | shadcn/ui only for complex interactive components         | Accepted              |
+| 006 | Content in JSON and Markdown, separate from code          | Accepted              |
+| 007 | CSS-only animations                                       | Accepted              |
+| 008 | Mobile-first design                                       | Accepted              |
+| 009 | Static routes per choir and 404 for everything else       | Accepted              |
+| 010 | Vercel Hobby with a public repo in the choir organization | Accepted              |
+| 011 | Domain on Wix, connected at the end                       | Superseded by ADR-016 |
+| 012 | Vercel Web Analytics                                      | Accepted              |
+| 013 | Git workflow: `main` is production                        | Accepted              |
+| 014 | "Under construction" page, not indexed until launch       | Superseded by ADR-017 |
+| 015 | `CLAUDE.md` versioned in the repo                         | Accepted              |
+| 016 | Domain connected from the start                           | Accepted              |
+| 017 | "Under construction" page with WhatsApp, not indexed      | Accepted              |
+| 018 | Public WhatsApp number                                    | Proposed              |
+| 019 | Language by audience                                      | Accepted              |
 
 ---
 
-## ADR-001 · Next.js con App Router y TypeScript
+## ADR-001 · Next.js with App Router and TypeScript
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Es una web informativa que tiene que posicionar bien en buscadores y crecer después (páginas por coro, conciertos).
+**Context.** It is an informational website that needs to rank well in search engines and grow later (pages per choir, concerts).
 
-**Decisión.** Next.js con App Router y TypeScript.
+**Decision.** Next.js with App Router and TypeScript.
 
-**Consecuencias.**
+**Consequences.**
 
-- El HTML se genera en el build, lo que es bueno para el SEO y la velocidad.
-- Es el estándar del ecosistema React, con mucha documentación.
-- La versión instalada (16.x) trae cambios respecto a versiones anteriores: hay que consultar la documentación de `node_modules/next/dist/docs/` (ver `AGENTS.md`).
+- HTML is generated at build time, which is good for SEO and speed.
+- It is the standard in the React ecosystem, with plenty of documentation.
+- The installed version (16.x) brings changes from previous versions: check the documentation in `node_modules/next/dist/docs/` (see `AGENTS.md`).
 
-## ADR-002 · pnpm como gestor de paquetes
+## ADR-002 · pnpm as the package manager
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** `create-next-app` generó el proyecto con npm (`package-lock.json`).
+**Context.** `create-next-app` generated the project with npm (`package-lock.json`).
 
-**Decisión.** Usar pnpm. Se borra `package-lock.json` y se versiona `pnpm-lock.yaml`.
+**Decision.** Use pnpm. `package-lock.json` is deleted and `pnpm-lock.yaml` is versioned.
 
-**Consecuencias.**
+**Consequences.**
 
-- Instalaciones más rápidas y que ocupan menos disco.
-- Vercel detecta pnpm por el lockfile, sin configurar nada.
-- No hay que mezclar gestores: nada de `npm install` en este repo.
+- Faster installs that take up less disk space.
+- Vercel detects pnpm from the lockfile, with no configuration.
+- Package managers must not be mixed: no `npm install` in this repo.
 
-## ADR-003 · Prettier con el plugin de Tailwind
+## ADR-003 · Prettier with the Tailwind plugin
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Queremos un formato homogéneo y las clases de Tailwind en un orden predecible.
+**Context.** We want consistent formatting and Tailwind classes in a predictable order.
 
-**Decisión.**
+**Decision.**
 
-- Prettier con `prettier-plugin-tailwindcss`.
-- La configuración va en `.prettierrc`, en la raíz del repo, con `tailwindStylesheet: "./app/globals.css"`.
-- `pnpm-lock.yaml` está en `.prettierignore`.
-- Script `pnpm format`.
+- Prettier with `prettier-plugin-tailwindcss`.
+- The configuration lives in `.prettierrc`, at the repo root, with `tailwindStylesheet: "./app/globals.css"`.
+- `pnpm-lock.yaml` is in `.prettierignore`.
+- A `pnpm format` script.
 
-**Consecuencias.**
+**Consequences.**
 
-- El `.prettierrc` tiene que estar en la raíz del repo, porque la ruta `tailwindStylesheet` es relativa a él. Al principio estaba en la carpeta padre y Prettier fallaba.
-- ESLint (con `eslint-config-next`) no necesita `eslint-config-prettier`, porque sus reglas no tocan el formato.
+- `.prettierrc` has to be at the repo root, because the `tailwindStylesheet` path is relative to it. At first it was in the parent folder and Prettier failed.
+- ESLint (with `eslint-config-next`) does not need `eslint-config-prettier`, because its rules do not touch formatting.
 
-## ADR-004 · Tailwind v4 con tokens en `@theme`
+## ADR-004 · Tailwind v4 with tokens in `@theme`
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Hace falta escribir estilos rápido y mantener los colores y las fuentes en un solo sitio.
+**Context.** We need to write styles quickly and keep colors and fonts in one place.
 
-**Decisión.** Tailwind v4 con los tokens de diseño definidos en `@theme`, en `app/globals.css`.
+**Decision.** Tailwind v4 with the design tokens defined in `@theme`, in `app/globals.css`.
 
-**Consecuencias.**
+**Consequences.**
 
-- Cambiar un color o una fuente se hace en un único lugar.
-- Los valores definitivos dependen de que se valide el diseño con el director. Hasta entonces son provisionales.
+- Changing a color or a font is done in a single place.
+- The final values depend on validating the design with the director. Until then they are provisional.
 
-## ADR-005 · shadcn/ui solo para componentes interactivos complejos
+## ADR-005 · shadcn/ui only for complex interactive components
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Los componentes interactivos (menú desplegable, diálogos) son difíciles de hacer accesibles a mano.
+**Context.** Interactive components (drop-down menu, dialogs) are hard to make accessible by hand.
 
-**Decisión.** Usar shadcn/ui solo para los componentes interactivos complejos, como el `Sheet` del menú móvil. Los componentes de presentación se escriben a mano.
+**Decision.** Use shadcn/ui only for complex interactive components, such as the `Sheet` for the mobile menu. Presentational components are written by hand.
 
-**Consecuencias.**
+**Consequences.**
 
-- La accesibilidad de lo interactivo queda resuelta.
-- Solo se añaden dependencias cuando hacen falta.
+- Accessibility of interactive parts is taken care of.
+- Dependencies are only added when needed.
 
-## ADR-006 · Contenido en JSON y Markdown, separado del código
+## ADR-006 · Content in JSON and Markdown, separate from code
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Los textos, los horarios y las sedes cambiarán más a menudo que el código.
+**Context.** Copy, schedules and venues will change more often than the code.
 
-**Decisión.** El contenido va en JSON, y los textos largos en Markdown, fuera de los componentes.
+**Decision.** Content goes in JSON, and long texts in Markdown, outside the components.
 
-**Consecuencias.**
+**Consequences.**
 
-- Para cambiar un texto no hay que tocar componentes.
-- Un JSON roto hace fallar el build, así que la web publicada no cambia y nunca se publica una versión rota.
-- Mientras falte un dato, se deja un hueco `[PENDIENTE: …]` en vez de inventarlo.
+- Changing copy does not require touching components.
+- A broken JSON fails the build, so the published site stays the same and a broken version is never published.
+- While a piece of data is missing, a `[PENDIENTE: …]` placeholder is left instead of making it up.
 
-## ADR-007 · Animaciones solo con CSS
+## ADR-007 · CSS-only animations
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** El tono de la web pide algo de movimiento, pero el contenido tiene que verse siempre.
+**Context.** The tone of the site calls for some movement, but the content must always be visible.
 
-**Decisión.** Las animaciones se hacen solo con CSS (mejora progresiva).
+**Decision.** Animations are done with CSS only (progressive enhancement).
 
-**Consecuencias.** Si el JavaScript tarda o falla, el contenido sigue visible.
+**Consequences.** If JavaScript is slow or fails, the content is still visible.
 
-## ADR-008 · Diseño mobile-first
+## ADR-008 · Mobile-first design
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** La mayoría de las visitas llegarán desde el móvil: Instagram, WhatsApp y los códigos QR de los carteles.
+**Context.** Most visits will come from mobile: Instagram, WhatsApp and the QR codes on posters.
 
-**Decisión.**
+**Decision.**
 
-- Se diseña y se programa primero para unos 375 px de ancho, y después se amplía con `md:` y `lg:`.
-- Áreas táctiles de 44 × 44 px como mínimo y texto base de 16 px o más.
-- Nada importante depende del hover.
-- Las imágenes van con `next/image` y `sizes`.
+- We design and code first for about 375 px wide, and then scale up with `md:` and `lg:`.
+- Touch targets of at least 44 × 44 px and base text of 16 px or more.
+- Nothing important depends on hover.
+- Images use `next/image` and `sizes`.
 
-**Consecuencias.**
+**Consequences.**
 
-- No se "arregla el móvil" después con `max-width`.
-- En cada pull request se revisa la web en un móvil real y en el modo dispositivo de las DevTools.
+- Mobile is not "fixed" afterwards with `max-width`.
+- On every pull request, the site is checked on a real phone and in DevTools device mode.
 
-## ADR-009 · Rutas estáticas por coro y 404 para lo demás
+## ADR-009 · Static routes per choir and 404 for everything else
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Hay tres coros (Rock, Gospel y Akelarre) y cada uno merece su propia página.
+**Context.** There are three choirs (Rock, Gospel and Akelarre) and each one deserves its own page.
 
-**Decisión.**
+**Decision.**
 
-- La portada está en `/` y cada coro en `/[coro]`, con `generateStaticParams`, `dynamicParams = false` y `generateMetadata` por coro.
-- Las rutas que no existen devuelven un 404 con `app/not-found.tsx`. No se redirige a la portada.
+- The home page is at `/` and each choir at `/[coro]`, with `generateStaticParams`, `dynamicParams = false` and `generateMetadata` per choir.
+- Routes that do not exist return a 404 with `app/not-found.tsx`. They do not redirect to the home page.
 
-**Consecuencias.**
+**Consequences.**
 
-- Las tres páginas se generan en el build.
-- Las URLs que no existen son 404 de verdad, algo que los buscadores interpretan correctamente.
+- The three pages are generated at build time.
+- URLs that do not exist are real 404s, which search engines interpret correctly.
 
-## ADR-010 · Vercel Hobby con repo público en la organización del coro
+## ADR-010 · Vercel Hobby with a public repo in the choir organization
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Hace falta un hosting gratuito con previews por rama. En el plan Hobby, Vercel solo despliega commits de otras personas si el repo es público.
+**Context.** We need free hosting with previews per branch. On the Hobby plan, Vercel only deploys other people's commits if the repo is public.
 
-**Decisión.**
+**Decision.**
 
-- La cuenta de Vercel está a nombre del coro y entra con la cuenta de GitHub del coro.
-- El repo es público, en la organización del coro.
-- Cada push a `main` publica en producción, y cada rama tiene su preview.
+- The Vercel account is in the choir's name and signs in with the choir's GitHub account.
+- The repo is public, in the choir's organization.
+- Every push to `main` publishes to production, and every branch has its preview.
 
-**Consecuencias.**
+**Consequences.**
 
-- Nunca se suben secretos ni archivos `.env`.
-- Las notas personales están en `.gitignore`.
+- Secrets and `.env` files are never committed.
+- Personal notes are in `.gitignore`.
 
-## ADR-011 · Dominio en Wix, conectado al final
+## ADR-011 · Domain on Wix, connected at the end
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Superseded by [ADR-016](#adr-016--domain-connected-from-the-start)
 
-**Contexto.** El dominio es del director y está registrado en Wix.
+**Context.** The domain belongs to the director and is registered on Wix.
 
-**Decisión.** Mientras tanto se usa la dirección `*.vercel.app`. El dominio se conecta al final con un registro A y un CNAME en Wix, sin tocar los registros de correo.
+**Decision.** In the meantime the `*.vercel.app` address is used. The domain is connected at the end with an A record and a CNAME in Wix, without touching the email records.
 
-**Consecuencias.** El correo del dominio sigue funcionando igual.
+**Consequences.** The domain's email keeps working as before.
 
 ## ADR-012 · Vercel Web Analytics
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Queremos saber cuántas visitas hay y de dónde vienen, sin poner un banner de cookies.
+**Context.** We want to know how many visits there are and where they come from, without a cookie banner.
 
-**Decisión.** Vercel Web Analytics (`<Analytics />`), que no usa cookies.
+**Decision.** Vercel Web Analytics (`<Analytics />`), which does not use cookies.
 
-**Consecuencias.** No hace falta banner de consentimiento. Se añade en la tarea `chore/seo-analytics`.
+**Consequences.** No consent banner is needed. It is added in the `chore/seo-analytics` task.
 
-## ADR-013 · Flujo de Git: `main` es producción
+## ADR-013 · Git workflow: `main` is production
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.** Cada push a `main` se publica en el dominio.
+**Context.** Every push to `main` is published to the domain.
 
-**Decisión.**
+**Decision.**
 
-- Se trabaja en ramas con los prefijos `feat/`, `fix/` y `chore/`, una por tarea, con su pull request.
-- Los commits son pequeños, en inglés y siguen Conventional Commits.
-- Hasta que exista el remoto, se trabaja en local sobre `main`.
+- Work happens on branches with the `feat/`, `fix/` and `chore/` prefixes, one per task, with its pull request.
+- Commits are small, in English and follow Conventional Commits.
+- Until the remote exists, work happens locally on `main`.
 
-**Consecuencias.**
+**Consequences.**
 
-- Cada rama tiene una preview en Vercel que se revisa antes de fusionar.
-- Cuando exista el repo, las tareas pasarán a issues con un tablero de GitHub Projects.
+- Every branch has a preview on Vercel that is checked before merging.
+- Once the repo exists, tasks will move to issues with a GitHub Projects board.
 
-## ADR-014 · Página "en construcción" sin indexar hasta el lanzamiento
+## ADR-014 · "Under construction" page, not indexed until launch
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Superseded by [ADR-017](#adr-017--under-construction-page-with-whatsapp-not-indexed)
 
-**Contexto.**
+**Context.**
 
-- El primer deploy en Vercel no puede mostrar la plantilla de Next.
-- La web estará primero en `*.vercel.app`, y el dominio definitivo se conecta más tarde.
-- Si Google indexa ya, al buscar "Swingdrome" podría salir durante semanas el texto provisional o la dirección de vercel.app.
+- The first deploy on Vercel cannot show the Next template.
+- The site will first be on `*.vercel.app`, and the final domain is connected later.
+- If Google indexes now, searching for "Swingdrome" could show the provisional text or the vercel.app address for weeks.
 
-**Decisión.**
+**Decision.**
 
-- Una página "Próximamente" con datos ya confirmados: el nombre, los tres coros y las sedes.
-- Enlaces a Instagram por coro, que se ocultan mientras falte la cuenta.
-- Metadato `robots: { index: false, follow: false }` en el layout.
-- No se usa `robots.ts` con disallow, porque impediría a Google leer el noindex y aun así podría indexar la URL.
+- A "Próximamente" (coming soon) page with already confirmed data: the name, the three choirs and the venues.
+- Instagram links per choir, hidden while the account is missing.
+- `robots: { index: false, follow: false }` metadata in the layout.
+- `robots.ts` with disallow is not used, because it would stop Google from reading the noindex and it could still index the URL.
 
-**Consecuencias.** Hay que quitar el noindex al lanzar, en la tarea `chore/seo-analytics`.
+**Consequences.** The noindex has to be removed at launch, in the `chore/seo-analytics` task.
 
-## ADR-015 · `CLAUDE.md` versionado en el repo
+## ADR-015 · `CLAUDE.md` versioned in the repo
 
-- **Fecha:** 2026-12-13
-- **Estado:** Aceptada
+- **Date:** 2026-12-13
+- **Status:** Accepted
 
-**Contexto.**
+**Context.**
 
-- `CLAUDE.md` da contexto a Claude Code sobre el proyecto, sus reglas y sus tareas.
-- Estaba en la carpeta padre, fuera de git.
+- `CLAUDE.md` gives Claude Code context about the project, its rules and its tasks.
+- It was in the parent folder, outside git.
 
-**Decisión.**
+**Decision.**
 
-- Mover `CLAUDE.md` a la raíz del repo.
-- Importar `AGENTS.md` (instrucciones que genera Next) con `@AGENTS.md`.
-- Las notas personales (`APRENDIZAJE.md`, `CLAUDE-personal.md`, `SETUP-cuentas-y-despliegue.md`) se quedan fuera, en `.gitignore`.
+- Move `CLAUDE.md` to the repo root.
+- Import `AGENTS.md` (instructions generated by Next) with `@AGENTS.md`.
+- Personal notes (`APRENDIZAJE.md`, `CLAUDE-personal.md`, `SETUP-cuentas-y-despliegue.md`) stay outside, in `.gitignore`.
 
-**Consecuencias.**
+**Consequences.**
 
-- Cualquier persona que colabore tiene el mismo contexto.
-- Como el repo es público, `CLAUDE.md` no puede contener secretos ni datos privados.
+- Anyone who collaborates has the same context.
+- Since the repo is public, `CLAUDE.md` cannot contain secrets or private data.
+
+## ADR-016 · Domain connected from the start
+
+- **Date:** 2026-12-20
+- **Status:** Accepted
+- **Supersedes:** [ADR-011](#adr-011--domain-on-wix-connected-at-the-end)
+
+**Context.**
+
+- ADR-011 planned to connect the domain at launch and use `*.vercel.app` in the meantime.
+- In the end, the domain was connected while setting up Vercel, at the start of the project.
+
+**Decision.**
+
+- The director's domain, registered on Wix, points to Vercel from the start, with an A record and a CNAME.
+
+**Consequences.**
+
+- Every merge into `main` is visible on the final domain, so `main` must always show something presentable: first the "under construction" page (ADR-017), then the MVP.
+- The noindex from ADR-017 matters even more: the provisional page is on the real domain.
+
+## ADR-017 · "Under construction" page with WhatsApp, not indexed
+
+- **Date:** 2026-12-20
+- **Status:** Accepted
+- **Supersedes:** [ADR-014](#adr-014--under-construction-page-not-indexed-until-launch)
+
+**Context.**
+
+- ADR-014 defined a "Próximamente" (coming soon) page with no way of contacting the choir.
+- The domain is already connected (ADR-016), so people arriving from posters and Instagram land on this page and need a way to join now.
+
+**Decision.**
+
+- An "under construction" page with already confirmed data: the name, the three choirs and the venues.
+- A WhatsApp call to action to join, once the number can be published (ADR-018).
+- Instagram links per choir, hidden while the account is missing.
+- `robots: { index: false, follow: false }` metadata in the layout.
+- `robots.ts` with disallow is not used, because it would stop Google from reading the noindex and it could still index the URL.
+
+**Consequences.**
+
+- The page is useful on its own: visitors can get in touch before the full site exists.
+- The noindex has to be removed at launch, in the `chore/seo-analytics` task.
+
+## ADR-018 · Public WhatsApp number
+
+- **Date:** 2026-12-20
+- **Status:** Proposed
+
+**Context.**
+
+- The WhatsApp call to action (ADR-017) needs a `wa.me/` link, which contains the phone number in plain text.
+- Bots collect phone numbers from public websites, which leads to spam.
+- The repo is public: a number committed once stays in the git history, even if it is deleted later.
+- Hiding the number with JavaScript does not help: it still ends up in the HTML and in the repo.
+
+**Decision (proposed).**
+
+- Publish a WhatsApp number in `content/contacto.json`, only after the director confirms which number and that it can be public.
+- Preferred option: a number for the choir with WhatsApp Business, instead of a personal number.
+
+**Consequences.**
+
+- While this ADR is Proposed, no real number is committed. The call to action uses a `[PENDIENTE: …]` placeholder or is hidden.
+- If the number changes, only the JSON changes.
+
+## ADR-019 · Language by audience
+
+- **Date:** 2026-12-20
+- **Status:** Accepted
+
+**Context.**
+
+- The site's visitors, the choir and the director speak Spanish, and the choir is in Spain.
+- The technical side of the repo is read by developers, including potential employers reviewing the project as a portfolio.
+
+**Decision.**
+
+- **Spanish:** the site's copy, the files in `content/` and the `[PENDIENTE: …]` placeholders.
+- **English:** code, commits, branch names, `CLAUDE.md`, `docs/decisions.md` and the `README.md`.
+- The `README.md` includes a short paragraph in Spanish for visitors who come from the choir.
+
+**Consequences.**
+
+- Each part is written for the people who read it.
+- Branch names in the MVP task list are renamed to English.
+- Quotes and site copy mentioned in the docs stay in Spanish, with a translation in brackets when needed.
