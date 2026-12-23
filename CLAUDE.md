@@ -15,15 +15,13 @@ Informational website for **Swingdrome**, the choir project led by Nacho Kerbüs
 ## Current status
 
 - The repo is on GitHub, in the choir's organization (`origin`), and deployed on Vercel. The domain is already connected (ADR-016).
-- `main` shows a minimal "under construction" page (logo and text only).
-- Work happens on per-task branches with a pull request each (ADR-013):
-  - `chore/update-docs`: translate the docs to English and bring them up to date.
-  - `feat/web-in-construction`: the full "under construction" page (ADR-017).
+- `main` shows the full "under construction" page (ADR-017): logo, copy, venues, a WhatsApp button and the Instagram account of each choir.
+- Work happens on per-task branches with a pull request each (ADR-013).
 
 ## Design and content
 
 - **Design: approved by the director.** The reference is the "MVP 5 · Pegatina" page of the "Swingdrome · MVP" artifact in Claude (desktop and mobile versions).
-- The "Web en construcción" board is on the "MVP 3 · Escenario" page, not on MVP 5. How to adapt it to the MVP 5 style is still to be decided.
+- The "under construction" page follows the `EnConstruccion5` (desktop) and `EnConstruccion5Movil` (mobile) boards, in the MVP 5 style.
 - **Copy: still pending** validation with the director.
 - Do not implement copy or data (schedules, venues, prices) as final without confirming them. If something is missing, leave a `[PENDIENTE: …]` placeholder.
 
@@ -72,8 +70,8 @@ Most visits will come from mobile: from Instagram, WhatsApp and the QR codes on 
 Branch names are in English (ADR-019).
 
 1. ~~Initial setup~~ **(done)**: Next, Tailwind, Prettier, this `CLAUDE.md` and the README. Done locally on `main`, before having a remote.
-2. `feat/web-in-construction` **(in progress)**: merged into `main` so the domain shows something from the start.
-3. `feat/base-layout`: header, footer, fonts and tokens.
+2. ~~`feat/web-in-construction`~~ **(done)**: merged into `main` so the domain shows something from the start. It also added the Archivo font, the color and text tokens, and the `PillLink` component.
+3. `feat/base-layout`: header and footer.
 4. `feat/content`: the choirs JSON, the requirements and the copy.
 5. `feat/home`: the home page sections and their animations.
 6. `chore/seo-analytics`: metadata, `sitemap.ts`, `robots.ts`, JSON-LD (`MusicGroup`) and `<Analytics />`.
@@ -100,7 +98,6 @@ Branch names are in English (ADR-019).
 ## Don't
 
 - Don't commit secrets or `.env` (the repo is public).
-- Don't commit the real WhatsApp number while ADR-018 is Proposed.
 - Don't make up copy, data or prices: if something is missing, a `[PENDIENTE: …]` placeholder.
 - Don't use emojis in the UI: icons are SVG with `aria-hidden="true"`.
 - Don't put text inside images. Every image has a descriptive `alt`.
