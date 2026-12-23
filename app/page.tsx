@@ -2,44 +2,60 @@ import Image from "next/image";
 import texts from "@/content/under-construction.json";
 import contact from "@/content/contact.json";
 import choirs from "@/content/choirs.json";
+import PillLink from "@/components/PillLink";
 
 const whatsappUrl = `https://wa.me/${contact.whatsapp}`;
+const choirBg: Record<string, string> = {
+  rock: "bg-rock",
+  gospel: "bg-gospel",
+  akelarre: "bg-akelarre",
+};
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center-safe gap-4 px-6 py-10 text-center md:gap-5">
       <Image
-        className="h-30 w-auto md:h-50"
+        className="h-35 w-auto md:h-50"
         src="/logo-negative.png"
         alt="Swingdrome"
         width={196}
         height={200}
         preload
       />
-      <h1>{texts.title}</h1>
-      <p>{texts.paragraph}</p>
-      <p>{texts.locations}</p>
-      <a
+      <h1 className="text-display uppercase font-stretch-[62%]">
+        {texts.title}
+      </h1>
+      <p className="text-lead md:text-[1.3125rem]">{texts.paragraph}</p>
+      <p className="text-lead">{texts.locations}</p>
+      <PillLink
         href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${texts.whatsappCta} ${texts.newTab}`}
+        ariaLabel={`${texts.whatsappCta} ${texts.newTab}`}
+        variant="primary"
+        className="w-full bg-brand md:w-auto"
       >
         {texts.whatsappCta}
-      </a>
-      <nav aria-labelledby="instagram-heading">
-        <h2 id="instagram-heading">{texts.instagramHeading}</h2>
-        <ul>
+      </PillLink>
+      <nav
+        aria-labelledby="instagram-heading"
+        className="flex w-full flex-col gap-4"
+      >
+        <h2 id="instagram-heading" className="text-label">
+          {texts.instagramHeading}
+        </h2>
+        <ul
+          className="flex w-full max-w-64 flex-col gap-3 self-center md:max-w-none md:flex-row md:flex-wrap md:justify-center md:gap-3.5"
+          role="list"
+        >
           {choirs.map((choir) => (
             <li key={choir.id}>
-              <a
+              <PillLink
                 href={`https://instagram.com/${choir.instagram}/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${choir.instagram} ${texts.newTab}`}
+                ariaLabel={`@${choir.instagram} ${texts.newTab}`}
+                variant="instagram"
+                className={`${choirBg[choir.id]} w-full md:w-auto`}
               >
                 @{choir.instagram}
-              </a>
+              </PillLink>
             </li>
           ))}
         </ul>

@@ -9,6 +9,20 @@
   --color-rock: #ff4a3d;
   --color-gospel: #19b3a8;
   --color-akelarre: #b07cff;
+
+  /* Text styles: each --text-* token generates a text-* class */
+  /* 50px on mobile, grows with the viewport up to 92px */
+  --text-display: clamp(3.125rem, 6.4vw, 5.75rem);
+  --text-display--line-height: 0.88;
+  --text-display--font-weight: 900;
+
+  --text-lead: 1.125rem; /* 18px */
+  --text-lead--line-height: 1.4;
+  --text-lead--font-weight: 600;
+
+  --text-label: 1rem; /* 16px */
+  --text-label--line-height: 1.25;
+  --text-label--font-weight: 700;
 }
 
 @theme inline {
