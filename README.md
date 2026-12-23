@@ -8,7 +8,7 @@ Website for **Swingdrome**, a choir project in the Madrid area with three choirs
 
 ## Status
 
-Under construction. The domain currently shows a minimal "under construction" page while the MVP is being built.
+Under construction. The domain shows an "under construction" page with a WhatsApp button and each choir's Instagram while the MVP is being built.
 
 ## Tech stack
 
@@ -49,9 +49,11 @@ Then open [http://localhost:3000](http://localhost:3000).
 ## Project structure
 
 ```text
-app/    Routes, layout and global styles
-docs/   Decision log (ADRs)
-public/ Static files, such as logos
+app/        Routes, layout and global styles
+components/ Reusable components
+content/    Site copy and data in JSON (in Spanish)
+docs/       Decision log (ADRs)
+public/     Static files, such as logos
 ```
 
 ## Workflow

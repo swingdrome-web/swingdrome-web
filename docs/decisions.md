@@ -27,7 +27,7 @@ Technical and project decisions for the Swingdrome website, in lightweight ADR f
 | 015 | `CLAUDE.md` versioned in the repo                         | Accepted              |
 | 016 | Domain connected from the start                           | Accepted              |
 | 017 | "Under construction" page with WhatsApp, not indexed      | Accepted              |
-| 018 | Public WhatsApp number                                    | Proposed              |
+| 018 | Public WhatsApp number                                    | Accepted              |
 | 019 | Language by audience                                      | Accepted              |
 
 ---
@@ -317,7 +317,7 @@ Technical and project decisions for the Swingdrome website, in lightweight ADR f
 ## ADR-018 · Public WhatsApp number
 
 - **Date:** 2026-12-20
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-24)
 
 **Context.**
 
@@ -325,15 +325,16 @@ Technical and project decisions for the Swingdrome website, in lightweight ADR f
 - Bots collect phone numbers from public websites, which leads to spam.
 - The repo is public: a number committed once stays in the git history, even if it is deleted later.
 - Hiding the number with JavaScript does not help: it still ends up in the HTML and in the repo.
+- The director already publishes this number in the choir's Instagram posts, so it is public anyway.
 
-**Decision (proposed).**
+**Decision.**
 
-- Publish a WhatsApp number in `content/contacto.json`, only after the director confirms which number and that it can be public.
-- Preferred option: a number for the choir with WhatsApp Business, instead of a personal number.
+- Publish the number the director already uses on Instagram, in `content/contact.json`.
+- It is stored as digits only, with the country code and without `+`, as `wa.me/` requires. The link is built in code.
 
 **Consequences.**
 
-- While this ADR is Proposed, no real number is committed. The call to action uses a `[PENDIENTE: …]` placeholder or is hidden.
+- The real number is in the repo and its history. Making the site public adds little exposure, because the number was already public.
 - If the number changes, only the JSON changes.
 
 ## ADR-019 · Language by audience
