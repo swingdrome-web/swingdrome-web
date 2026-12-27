@@ -8,12 +8,24 @@ const archivo = Archivo({
   axes: ["wdth"],
 });
 
+const title = "Swingdrome";
+const description = "Canta en coro en Madrid, Rivas y Alcalá";
+
 export const metadata: Metadata = {
-  title: "Swingdrome",
-  description: "Canta en coro en Madrid, Rivas y Alcalá",
+  title,
+  description,
+  metadataBase: new URL("https://www.swingdrome.com"),
   robots: {
     index: false,
     follow: false,
+  },
+  openGraph: {
+    title,
+    description,
+    siteName: title,
+    locale: "es_ES",
+    type: "website",
+    url: "/",
   },
 };
 
