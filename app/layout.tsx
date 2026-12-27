@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
+import site from "@/content/site.json";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -8,21 +9,18 @@ const archivo = Archivo({
   axes: ["wdth"],
 });
 
-const title = "Swingdrome";
-const description = "Canta en coro en Madrid, Rivas y Alcalá";
-
 export const metadata: Metadata = {
-  title,
-  description,
+  title: site.title,
+  description: site.description,
   metadataBase: new URL("https://www.swingdrome.com"),
   robots: {
     index: false,
     follow: false,
   },
   openGraph: {
-    title,
-    description,
-    siteName: title,
+    title: site.title,
+    description: site.description,
+    siteName: site.name,
     locale: "es_ES",
     type: "website",
     url: "/",
