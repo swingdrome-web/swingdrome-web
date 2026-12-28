@@ -3,6 +3,7 @@ import texts from "@/content/under-construction.json";
 import contact from "@/content/contact.json";
 import choirs from "@/content/choirs.json";
 import PillLink from "@/components/PillLink";
+import InstagramIcon from "@/components/InstagramIcon";
 
 const whatsappUrl = `https://wa.me/${contact.whatsapp}`;
 const choirBg: Record<string, string> = {
@@ -43,7 +44,7 @@ export default function Home() {
           {texts.instagramHeading}
         </h2>
         <ul
-          className="flex w-full max-w-64 flex-col gap-3 self-center md:max-w-none md:flex-row md:flex-wrap md:justify-center md:gap-3.5"
+          className="flex w-full max-w-70 flex-col gap-3 self-center md:max-w-none md:flex-row md:flex-wrap md:justify-center md:gap-3.5"
           role="list"
         >
           {choirs.map((choir) => (
@@ -54,7 +55,7 @@ export default function Home() {
                 variant="instagram"
                 className={`${choirBg[choir.id]} w-full md:w-auto`}
               >
-                @{choir.instagram}
+                <InstagramIcon />@{choir.instagram}
               </PillLink>
             </li>
           ))}

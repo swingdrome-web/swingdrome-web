@@ -6,9 +6,9 @@ type PillLinkProps = {
   className?: string;
 };
 
-// Shared by every pill: shape, colors, focus ring and reduced motion
+// Shared by every pill: shape, colors, icon spacing, focus ring and reduced motion
 const base =
-  "inline-flex items-center justify-center rounded-full border-3 border-paper font-extrabold text-ink transition-[translate,box-shadow] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-paper motion-reduce:transition-none motion-reduce:hover:translate-none motion-reduce:active:translate-none";
+  "inline-flex items-center justify-center gap-2.5 rounded-full border-3 border-paper font-extrabold text-ink transition-[translate,box-shadow] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-paper motion-reduce:transition-none motion-reduce:hover:translate-none motion-reduce:active:translate-none";
 
 // What differs between pills, written as full class names so Tailwind finds them
 const variants = {
