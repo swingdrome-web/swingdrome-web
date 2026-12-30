@@ -358,3 +358,18 @@ Technical and project decisions for the Swingdrome website, in lightweight ADR f
 - Each part is written for the people who read it.
 - Branch names in the MVP task list are renamed to English.
 - Quotes and site copy mentioned in the docs stay in Spanish, with a translation in brackets when needed.
+
+## ADR-020 · Mobile menu with the native Popover API
+
+- **Date:** 2026-12-29
+- **Status:** Proposed
+
+**Context.** ADR-005 gave shadcn's `Sheet` as the example for the mobile menu. The menu has three links, and `Sheet` would bring in shadcn/ui and its dependencies just for that.
+
+**Decision.** Build the mobile menu with the browser's native `popover` attribute. ADR-005 still applies to components the browser does not solve.
+
+**Consequences.**
+
+- No new dependencies. The browser handles opening, `Escape`, tapping outside and the expanded state for screen readers.
+- It opens even before JavaScript loads. JavaScript only closes it after choosing a link.
+- The page behind the menu is not blocked, unlike with a modal dialog. For three links that is acceptable.
