@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import texts from "@/content/layout.json";
 import site from "@/content/site.json";
 import "./globals.css";
 
@@ -30,7 +33,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`${archivo.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        <a
+          href="#contenido"
+          className="sr-only bg-ink px-4 py-3 font-bold text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20"
+        >
+          {texts.skipLink}
+        </a>
+        <Header />
+        <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

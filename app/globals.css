@@ -4,6 +4,8 @@
 @theme {
   --color-brand: #d4a233;
   --color-paper: #fcf6e4;
+  --color-sand: #f7ead2;
+  --color-ash: #5a544d;
   --color-ink: #111111;
 
   --color-rock: #ff4a3d;
@@ -29,7 +31,12 @@
   --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
+/* Keeps section titles clear of the sticky header when following a #link */
+html {
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
