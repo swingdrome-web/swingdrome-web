@@ -1,0 +1,19 @@
+{
+  "skipLink": "Saltar al contenido",
+  "homeLink": "Swingdrome, ir al inicio",
+  "navLabel": "Principal",
+  "menu": "Menú",
+  "cta": "Ven a probar",
+  "newTab": "(se abre en una pestaña nueva)",
+  "links": [
+    { "href": "/#que-es", "label": "Qué es el Swingdrome" },
+    { "href": "/#coros", "label": "Coros" },
+    { "href": "/#redes", "label": "Redes" }
+  ],
+  "footer": {
+    "tagline": "Fábrica de coros contagiosos",
+    "locations": "Madrid, Rivas-Vaciamadrid y Alcalá de Henares",
+    "socialHeading": "Síguenos y cotillea",
+    "contactHeading": "Escríbenos"
+  }
+}

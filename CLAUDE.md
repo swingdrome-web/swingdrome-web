@@ -60,7 +60,7 @@ Most visits will come from mobile: from Instagram, WhatsApp and the QR codes on 
 - **Tailwind is already mobile-first.** Unprefixed classes apply to mobile, and `md:` or `lg:` apply from that width up. Mobile is not "fixed" afterwards with `max-width`.
 - **Touch targets of at least 44 × 44 px,** and base text of 16 px or more.
 - **Card grids:** one column on mobile and more columns from `md` or `lg`.
-- **Menu:** on mobile, a drop-down menu (shadcn's `Sheet`), with the contact button always visible.
+- **Menu:** on mobile, a drop-down menu (native `popover`, ADR-020), with the contact button always visible.
 - **There is no hover on mobile.** Nothing important can depend on it: hover animations are an extra.
 - **Images with `next/image` and `sizes`,** so mobile does not download desktop-sized photos.
 - **On every pull request,** check on a real phone and in DevTools device mode.
