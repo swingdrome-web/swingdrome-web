@@ -1,5 +1,9 @@
 {
   "name": "Swingdrome",
   "title": "Swingdrome · Canta en coro en Madrid, Rivas y Alcalá",
-  "description": "Da la nota con nuestros coros Rock, Gospel y Akelarre. Ven a probar sin compromiso."
+  "description": "Da la nota con nuestros coros Rock, Gospel y Akelarre. Ven a probar sin compromiso.",
+  "social": {
+    "facebook": "https://www.facebook.com/swingdrome",
+    "youtube": "https://www.youtube.com/@swingdrome"
+  }
 }
